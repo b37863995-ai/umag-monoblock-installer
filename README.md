@@ -41,3 +41,8 @@ USB-флешка и заранее сохранённые установочны
 См. `RELEASE_ASSETS.txt`. Загружайте только официальные дистрибутивы, распространение которых разрешено. Для каждого бинарного файла укажите точное имя и SHA-256 в `assets.json`, затем установите `status` в `ready`.
 
 Пока проверенные дистрибутивы не опубликованы, **не запускайте установщик на рабочей кассе**.
+## Troubleshooting: PowerShell parser errors
+
+If PowerShell reports `Missing closing '}'`, `Try statement is missing its Catch`, or mojibake such as `Рџ...`, you may be running an older downloaded copy or a UTF-8 script without a BOM under Windows PowerShell 5.1.
+
+Download the latest `INSTALL.bat` again from the raw link above. The current bootstrap adds a UTF-8 BOM to the downloaded PowerShell script when required and validates its syntax before starting it. Do not rerun an old copy from `C:\ProgramData\MonoblockSetup`.
