@@ -1,0 +1,21 @@
+# Release assets checklist
+
+Do not upload random mirrors or unverified binaries.
+
+Required source and validation before a first production release:
+- UMag JavaFX Client 3.3.4 ZIP: confirm exact origin, version and permission to redistribute.
+- Java 8u202 x64: confirm source and redistribution terms; prefer an official supported distribution.
+- WinRAR installer: confirm redistribution permission or download directly from official vendor URL.
+- XPrinter driver packages: confirm exact models, versions, architecture and official source.
+- Supremo / AnyDesk: confirm official download locations and unattended-access policy.
+- UMag desktop icon and temp cleanup script: review contents; ensure no secrets or destructive commands.
+
+For every published asset record:
+- exact version
+- official source URL
+- SHA-256 checksum
+- architecture (x64/x86)
+- silent install switches verified for that exact version
+- redistribution permission
+
+Do not publish Wi-Fi credentials, API tokens, license keys, store credentials or customer data.
