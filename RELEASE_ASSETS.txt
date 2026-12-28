@@ -1,21 +1,35 @@
 # Release assets checklist
 
-Do not upload random mirrors or unverified binaries.
+The first production release has not been prepared. Do not mark assets.json as ready until every required item is checked.
 
-Required source and validation before a first production release:
-- UMag JavaFX Client 3.3.4 ZIP: confirm exact origin, version and permission to redistribute.
-- Java 8u202 x64: confirm source and redistribution terms; prefer an official supported distribution.
-- WinRAR installer: confirm redistribution permission or download directly from official vendor URL.
-- XPrinter driver packages: confirm exact models, versions, architecture and official source.
-- Supremo / AnyDesk: confirm official download locations and unattended-access policy.
-- UMag desktop icon and temp cleanup script: review contents; ensure no secrets or destructive commands.
+## Required assets
 
-For every published asset record:
-- exact version
-- official source URL
-- SHA-256 checksum
-- architecture (x64/x86)
-- silent install switches verified for that exact version
-- redistribution permission
+| ID | Exact release filename | Purpose |
+|---|---|---|
+| umag_client | umag-javafx-client-3.3.4.zip | UMag application |
+| winrar | winrar-x64-701ru.exe | WinRAR installer |
+| java | jre-8u202-windows-x64.exe | Java x64 installer |
+| yandex | Yandex.exe | Yandex Browser installer |
 
-Do not publish Wi-Fi credentials, API tokens, license keys, store credentials or customer data.
+## Optional assets
+
+| ID | Exact release filename | Purpose |
+|---|---|---|
+| anydesk | AnyDesk.exe | Remote support client |
+| supremo | Supremo.exe | Remote support client |
+| xprinter_v777 | XPrinter_Driver_Setup_V7.77.zip | Printer driver package |
+| xprinter_2024 | XPrinter_2024.2.zip | Printer driver package |
+| umag_icon | umag.ico | UMag shortcut icon |
+| temp_delete | temp-delete.bat | Temporary-file cleanup helper (review contents first) |
+
+## Before publishing
+
+1. Confirm the exact version, architecture and official source for every file.
+2. Confirm permission to redistribute each installer in a public GitHub Release. If redistribution is not allowed, do not upload it; redesign that component to download directly from the vendor's official URL.
+3. Rename files to the exact names in assets.json, or update the manifest to match the actual filenames.
+4. Compute SHA-256 for each exact file, e.g. in PowerShell: `Get-FileHash .\filename.exe -Algorithm SHA256`.
+5. Upload binaries to a GitHub Release (not to the repository source tree).
+6. Fill in the SHA-256 values in assets.json and set `status` to `ready` only after all required assets are present.
+7. Test on a spare monoblock before production use.
+
+Never publish Wi-Fi credentials, GitHub tokens, license keys, store passwords, customer data or private configuration files.
