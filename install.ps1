@@ -47,19 +47,20 @@ try {
     Write-Log 'UMag MONOBLOCK SETUP 2.0 started.'
 
     if (-not (Test-Administrator)) {
-        Stop-Setup 'Запустите INSTALL.bat от имени администратора.' 2
+        Stop-Setup -Message 'Запустите INSTALL.bat от имени администратора.' -Code 2
     }
 
     $os = Get-CimInstance -ClassName Win32_OperatingSystem
     if ($os.Caption -notmatch 'Windows 10|Windows 11') {
-        Stop-Setup ('Поддерживаются Windows 10/11. Обнаружено: ' + $os.Caption) 3
+        $message = 'Поддерживаются Windows 10/11. Обнаружено: ' + $os.Caption
+        Stop-Setup -Message $message -Code 3
     }
 
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
     $network = Test-NetConnection -ComputerName 'github.com' -Port 443 -WarningAction SilentlyContinue
     if (-not $network.TcpTestSucceeded) {
-        Stop-Setup 'Нет доступа к GitHub по HTTPS. Проверьте подключение Wi-Fi и повторите запуск.' 4
+        Stop-Setup -Message 'Нет доступа к GitHub по HTTPS. Проверьте подключение Wi-Fi и повторите запуск.' -Code 4
     }
 
     Write-Log 'Downloading assets manifest from GitHub.'
@@ -72,12 +73,12 @@ try {
         Write-Host 'РЕЛИЗ ЕЩЁ НЕ ГОТОВ К УСТАНОВКЕ.' -ForegroundColor Yellow
         Write-Host 'В GitHub пока не добавлены проверенные установочные файлы и SHA-256.'
         Write-Host 'Откройте RELEASE_ASSETS.txt в репозитории, чтобы увидеть список.'
-        Stop-Setup 'Нельзя продолжить: assets.json имеет статус pending.' 5
+        Stop-Setup -Message 'Нельзя продолжить: assets.json имеет статус pending.' -Code 5
     }
 
     $required = @($manifest.files | Where-Object { $_.required -eq $true })
     if ($required.Count -eq 0) {
-        Stop-Setup 'В assets.json не указаны обязательные файлы.' 6
+        Stop-Setup -Message 'В assets.json не указаны обязательные файлы.' -Code 6
     }
 
     Write-Log 'Reading latest published GitHub Release.'
@@ -90,7 +91,8 @@ try {
         $hash = [string]$item.sha256
         if ($hash -notmatch '^[A-Fa-f0-9]{64}$') {
             if ($item.required -eq $true) {
-                Stop-Setup ('Для обязательного файла ' + $item.fileName + ' не задан корректный SHA-256.') 7
+                $message = 'Для обязательного файла ' + $item.fileName + ' не задан корректный SHA-256.'
+                Stop-Setup -Message $message -Code 7
             }
             Write-Log ('Optional asset skipped: no valid SHA-256 for ' + $item.fileName)
             continue
@@ -99,7 +101,8 @@ try {
         $asset = $release.assets | Where-Object { $_.name -eq $item.fileName } | Select-Object -First 1
         if (-not $asset) {
             if ($item.required -eq $true) {
-                Stop-Setup ('В последнем GitHub Release отсутствует обязательный файл: ' + $item.fileName) 8
+                $message = 'В последнем GitHub Release отсутствует обязательный файл: ' + $item.fileName
+                Stop-Setup -Message $message -Code 8
             }
             Write-Log ('Optional asset not present in release: ' + $item.fileName)
             continue
@@ -114,13 +117,15 @@ try {
         Invoke-WebRequest -Uri $asset.browser_download_url -OutFile $destination -Headers $Headers -UseBasicParsing
 
         if (-not (Test-Path -LiteralPath $destination)) {
-            Stop-Setup ('Не удалось скачать ' + $item.fileName) 9
+            $message = 'Не удалось скачать ' + $item.fileName
+            Stop-Setup -Message $message -Code 9
         }
 
         $actualHash = (Get-FileHash -LiteralPath $destination -Algorithm SHA256).Hash
         if ($actualHash -ne $hash.ToUpperInvariant()) {
             Remove-Item -LiteralPath $destination -Force
-            Stop-Setup ('SHA-256 не совпал для ' + $item.fileName + '. Файл удалён.') 10
+            $message = 'SHA-256 не совпал для ' + $item.fileName + '. Файл удалён.'
+            Stop-Setup -Message $message -Code 10
         }
 
         $downloaded[$item.id] = $destination
@@ -129,7 +134,8 @@ try {
 
     foreach ($item in $required) {
         if (-not $downloaded.ContainsKey([string]$item.id)) {
-            Stop-Setup ('Не загружен обязательный компонент: ' + $item.fileName) 11
+            $message = 'Не загружен обязательный компонент: ' + $item.fileName
+            Stop-Setup -Message $message -Code 11
         }
     }
 
@@ -166,13 +172,13 @@ try {
 
     $clientBat = Get-ChildItem -LiteralPath $extractDir -Filter 'client.bat' -Recurse -File | Select-Object -First 1
     if (-not $clientBat) {
-        Stop-Setup 'В архиве UMag не найден client.bat. Старая версия не затронута.' 12
+        Stop-Setup -Message 'В архиве UMag не найден client.bat. Старая версия не затронута.' -Code 12
     }
 
     New-Item -ItemType Directory -Path $stageDir -Force | Out-Null
     Copy-Item -Path (Join-Path $clientBat.DirectoryName '*') -Destination $stageDir -Recurse -Force
     if (-not (Test-Path (Join-Path $stageDir 'client.bat'))) {
-        Stop-Setup 'Не удалось подготовить новую папку UMag. Старая версия не затронута.' 13
+        Stop-Setup -Message 'Не удалось подготовить новую папку UMag. Старая версия не затронута.' -Code 13
     }
 
     $backupPath = $null
