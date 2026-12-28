@@ -1,0 +1,76 @@
+{
+  "status": "pending",
+  "note": "Switch to ready only after all required release assets have been uploaded from approved sources and their exact SHA-256 hashes have been filled in.",
+  "files": [
+    {
+      "id": "umag_client",
+      "fileName": "umag-javafx-client-3.3.4.zip",
+      "sha256": "",
+      "role": "umag",
+      "required": true
+    },
+    {
+      "id": "winrar",
+      "fileName": "winrar-x64-701ru.exe",
+      "sha256": "",
+      "role": "installer",
+      "required": true
+    },
+    {
+      "id": "java",
+      "fileName": "jre-8u202-windows-x64.exe",
+      "sha256": "",
+      "role": "installer",
+      "required": true
+    },
+    {
+      "id": "yandex",
+      "fileName": "Yandex.exe",
+      "sha256": "",
+      "role": "installer",
+      "required": true
+    },
+    {
+      "id": "anydesk",
+      "fileName": "AnyDesk.exe",
+      "sha256": "",
+      "role": "copy",
+      "required": false
+    },
+    {
+      "id": "supremo",
+      "fileName": "Supremo.exe",
+      "sha256": "",
+      "role": "copy",
+      "required": false
+    },
+    {
+      "id": "xprinter_v777",
+      "fileName": "XPrinter_Driver_Setup_V7.77.zip",
+      "sha256": "",
+      "role": "copy",
+      "required": false
+    },
+    {
+      "id": "xprinter_2024",
+      "fileName": "XPrinter_2024.2.zip",
+      "sha256": "",
+      "role": "copy",
+      "required": false
+    },
+    {
+      "id": "umag_icon",
+      "fileName": "umag.ico",
+      "sha256": "",
+      "role": "icon",
+      "required": false
+    },
+    {
+      "id": "temp_delete",
+      "fileName": "temp-delete.bat",
+      "sha256": "",
+      "role": "copy",
+      "required": false
+    }
+  ]
+}
