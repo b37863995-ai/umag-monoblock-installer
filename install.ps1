@@ -64,7 +64,7 @@ try {
 
     Write-Log 'Downloading assets manifest from GitHub.'
     $manifestUrl = $RawBase + '/assets.json'
-    $manifest = Invoke-RestMethod -Uri $manifestUrl -Headers $Headers -UseBasicParsing
+    $manifest = Invoke-RestMethod -Uri $manifestUrl -Headers $Headers
 
     if ($manifest.status -ne 'ready') {
         Write-Log 'The release manifest is still marked as pending.'
